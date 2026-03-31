@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Structural Identification &amp; Health Monitoring | ETH Zürich</title>
+
+    <!-- KaTeX for math rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+    <!-- Chart.js for plotting -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <!-- App styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="app-header">
+        <div class="header-brand">
+            <div class="header-logo">SHM</div>
+            <div>
+                <h1>Structural Identification &amp; Health Monitoring</h1>
+                <p class="header-subtitle">ETH Zürich &mdash; Interactive Learning Platform</p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button id="sidebar-toggle" class="btn-icon" title="Toggle Sidebar">&#9776;</button>
+            <button id="theme-toggle" class="btn-icon" title="Toggle Theme">&#9790;</button>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-section">
+                <h3 class="sidebar-heading">Course Weeks</h3>
+                <ul class="nav-list" id="nav-list">
+                    <!-- Generated dynamically by app.js -->
+                </ul>
+            </div>
+            <div class="sidebar-section">
+                <h3 class="sidebar-heading">Supplementary</h3>
+                <ul class="nav-list">
+                    <li>
+                        <a href="#" data-week="supp" class="nav-link">
+                            <span class="nav-icon">&#128218;</span>
+                            <span>Supplementary Materials</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="sidebar-footer">
+                <p>&copy; 2026 SHM Learning Platform</p>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content" id="main-content">
+            <!-- Welcome screen (shown initially) -->
+            <div id="welcome-screen" class="welcome-screen">
+                <div class="welcome-hero">
+                    <h2>Welcome to the Interactive SHM Platform</h2>
+                    <p class="welcome-desc">
+                        A comprehensive, master's-level interactive learning environment for
+                        <strong>Structural Identification &amp; Health Monitoring</strong>
+                        covering vibration theory, system identification, signal processing,
+                        and damage detection.
+                    </p>
+                    <div class="welcome-features">
+                        <div class="feature-card">
+                            <div class="feature-icon">&#128202;</div>
+                            <h4>Interactive Visualizations</h4>
+                            <p>Explore SDOF/MDOF dynamics, Fourier transforms, spectral analysis, and more through hands-on simulations.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">&#128221;</div>
+                            <h4>Deep Theory</h4>
+                            <p>Master's-level mathematical derivations with physical interpretations and engineering intuition.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">&#127919;</div>
+                            <h4>Practice Problems</h4>
+                            <p>100 dynamically generated numerical problems per topic with varying difficulty levels.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">&#128300;</div>
+                            <h4>SHM Applications</h4>
+                            <p>Real-world structural health monitoring: damage detection, sensor placement, and monitoring simulations.</p>
+                        </div>
+                    </div>
+                    <button class="btn-primary" onclick="SHMApp.navigate(1)">Start Learning &rarr;</button>
+                </div>
+            </div>
+
+            <!-- Week Content Container (hidden initially) -->
+            <div id="week-content" class="week-content" style="display:none;">
+                <!-- Week Header -->
+                <div class="week-header" id="week-header">
+                    <span class="week-badge" id="week-badge">Week 1</span>
+                    <h2 id="week-title">Title</h2>
+                    <p id="week-summary" class="week-summary">Summary</p>
+                </div>
+
+                <!-- Tabs -->
+                <div class="tab-bar" id="tab-bar">
+                    <button class="tab-btn active" data-tab="theory">
+                        <span class="tab-icon">&#128214;</span> Theory
+                    </button>
+                    <button class="tab-btn" data-tab="visualization">
+                        <span class="tab-icon">&#128202;</span> Visualization
+                    </button>
+                    <button class="tab-btn" data-tab="problems">
+                        <span class="tab-icon">&#128221;</span> Problems
+                    </button>
+                </div>
+
+                <!-- Tab Panels -->
+                <div class="tab-panels">
+                    <div class="tab-panel active" id="panel-theory">
+                        <div id="theory-content" class="theory-content">
+                            <!-- Theory content rendered here -->
+                        </div>
+                    </div>
+                    <div class="tab-panel" id="panel-visualization">
+                        <div id="viz-content" class="viz-content">
+                            <!-- Visualization rendered here -->
+                        </div>
+                    </div>
+                    <div class="tab-panel" id="panel-problems">
+                        <div id="problems-content" class="problems-content">
+                            <!-- Problems rendered here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Footer -->
+                <div class="week-nav-footer">
+                    <button class="btn-secondary" id="prev-week" onclick="SHMApp.prevWeek()">
+                        &larr; Previous Week
+                    </button>
+                    <button class="btn-primary" id="next-week" onclick="SHMApp.nextWeek()">
+                        Next Week &rarr;
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/content.js"></script>
+    <script src="js/viz.js"></script>
+    <script src="js/problems.js"></script>
+</body>
+</html>
